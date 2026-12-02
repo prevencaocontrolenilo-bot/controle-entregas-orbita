@@ -1,0 +1,2 @@
+{ "name": "orbita-natal", "version": "1.0.0", "type": "module", "private": true,
+  "scripts": { "check:syntax": "node --check src/config.js && node --check src/natal.js && node --check demo.js", "test": "node --test tests/*.test.js" } }

@@ -1,0 +1,30 @@
+.nt-layer{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.nt-snow{position:absolute;inset:0;width:100%;height:100%}
+.nt-item{position:absolute;pointer-events:auto;cursor:pointer;user-select:none;filter:drop-shadow(0 6px 12px rgba(0,0,0,.18));transition:translate .4s ease-out,transform .3s;will-change:transform}
+.nt-bottom-left{left:1vw;bottom:0}.nt-bottom-left2{left:15vw;bottom:0}.nt-bottom-right{right:1vw;bottom:0}
+.nt-top{top:-8px;left:50%;margin-left:calc(var(--w,0) * -1);transform:translateX(-50%)}
+.nt-top-left{top:10px;left:10px}.nt-top-right{top:0;right:12px}.nt-sky{top:12vh;left:-30vw}
+.nt-ground{position:absolute;left:0;right:0;bottom:-20px;height:40px;background:radial-gradient(60% 100% at 10% 100%,#fff 60%,transparent 61%),radial-gradient(50% 100% at 90% 100%,#fff 60%,transparent 61%);opacity:.85}
+@keyframes nt-grow{from{opacity:0;transform:scale(.4) translateY(40px)}}
+@keyframes nt-slide{from{opacity:0;transform:translateX(120%)}}
+@keyframes nt-drop{from{opacity:0;transform:translate(-50%,-110%)}}
+@keyframes nt-pop{0%{opacity:0;transform:scale(.2)}70%{transform:scale(1.08)}}
+@keyframes nt-spin-in{from{opacity:0;transform:rotate(-180deg) scale(.3)}}
+@keyframes nt-fly{from{left:-30vw;top:20vh}to{left:110vw;top:4vh}}
+.nt-in-grow{animation:nt-grow 1s cubic-bezier(.2,.9,.3,1.2) both}
+.nt-in-slide{animation:nt-slide .9s .3s cubic-bezier(.2,.9,.3,1.1) both}
+.nt-in-drop{animation:nt-drop .9s .1s ease-out both}
+.nt-in-pop{animation:nt-pop .7s .6s both}.nt-in-spin{animation:nt-spin-in 1s both}
+.nt-in-fly{animation:nt-fly 14s 2s linear infinite}
+@keyframes nt-sway{50%{rotate:1.5deg}}@keyframes nt-wave{25%{rotate:-6deg}75%{rotate:6deg}}
+@keyframes nt-twinkle{50%{filter:drop-shadow(0 0 18px #ffd86b) brightness(1.15)}}
+@keyframes nt-bounce{50%{transform:translateY(-10px)}}@keyframes nt-ring{20%{rotate:12deg}40%{rotate:-10deg}60%{rotate:6deg}}
+.nt-h-sway:hover{animation:nt-sway 1.6s ease-in-out infinite}.nt-h-wave:hover{transform-origin:50% 90%;animation:nt-wave .8s ease-in-out infinite}
+.nt-h-twinkle:hover{animation:nt-twinkle 1.2s ease-in-out infinite}.nt-h-bounce:hover{animation:nt-bounce .6s infinite}
+.nt-h-ring:hover{transform-origin:50% 0;animation:nt-ring .9s}.nt-h-spin:hover{transition:rotate 1s;rotate:360deg}
+.nt-hit{scale:1.06;transition:scale .15s}
+.nt-spark{position:fixed;width:6px;height:6px;border-radius:50%;background:#ffe58a;box-shadow:0 0 8px #ffd23f;pointer-events:none;animation:nt-spark .9s ease-out forwards}
+@keyframes nt-spark{to{transform:translate(var(--dx),var(--dy));opacity:0}}
+.nt-toggle{position:fixed;right:14px;bottom:14px;z-index:41;border:0;border-radius:99px;padding:8px 14px;background:#0f766e;color:#fff;font:600 13px system-ui;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media (max-width:640px){.nt-bottom-left2,.nt-sky,.nt-top-left,.nt-top-right{display:none}}
+@media (prefers-reduced-motion:reduce){.nt-item{animation:none!important;transition:none}.nt-snow{display:none}}
